@@ -1,0 +1,27 @@
+# Datos y Resultados (No se suben al repo porque son pesados/dinámicos)
+data/
+input/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDEs (PyCharm, VSCode)
+.idea/
+.vscode/
+*.swp
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/

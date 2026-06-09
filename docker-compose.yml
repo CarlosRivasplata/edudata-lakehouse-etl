@@ -1,0 +1,25 @@
+services:
+  spark:
+    image: jupyter/pyspark-notebook:spark-3.5.0
+    container_name: spark-edudata
+    user: root
+    environment:
+      - GRANT_SUDO=yes
+      # Definimos el interprete de Python de forma absoluta
+      - PYSPARK_PYTHON=/opt/conda/bin/python3
+      - PYSPARK_DRIVER_PYTHON=/opt/conda/bin/python3
+      # INYECCIÓN PROFESIONAL: Añadimos las librerías de conda al path de Spark
+      - PYTHONPATH=/opt/conda/lib/python3.11/site-packages
+      # CONFIGURACIÓN DE NATIVOS: Spark descarga los Jars de Delta automáticamente
+      - SPARK_OPTS=--packages io.delta:delta-spark_2.12:3.2.0 --conf "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension" --conf "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog"
+    volumes:
+      - ./data:/opt/data
+      - ./scripts:/opt/scripts
+      - ./input:/opt/input
+    working_dir: /opt
+    # Instalación silenciosa y arranque del servicio
+    command: >
+      bash -c "/opt/conda/bin/python3 -m pip install --no-cache-dir delta-spark==3.2.0 && start-notebook.sh --ServerApp.token='' --ServerApp.password=''"
+    ports:
+      - "8889:8888"
+      - "4040:4040"
